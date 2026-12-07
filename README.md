@@ -13,11 +13,8 @@ Requires [Node.js](https://nodejs.org) 24 or newer.
 brew tap nulearnmaster/kpcbot
 brew install nulearnmaster/kpcbot/kpcbot
 
-# or from the tarball in this repo's releases (v0.1.0)
-npm install -g kpcbot-0.1.0.tgz
-
-# or from npm, once the package is published there
-npm install -g kpcbot
+# or from the release tarball (v0.1.0)
+npm install -g https://github.com/nulearnmaster/kpcbot-dist/releases/download/v0.1.0/kpcbot-0.1.0.tgz
 ```
 
 Then run `kpcbot init`. Full instructions: the `README.md` inside the package.
