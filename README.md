@@ -9,11 +9,14 @@ Requires [Node.js](https://nodejs.org) 24 or newer.
 ## Install
 
 ```sh
-# Homebrew
+# npm
+npm install -g kpcbot
+
+# or Homebrew
 brew tap nulearnmaster/kpcbot
 brew install nulearnmaster/kpcbot/kpcbot
 
-# or from the release tarball (v0.1.0)
+# or from the release tarball (v0.1.0), when the registry is not reachable
 npm install -g https://github.com/nulearnmaster/kpcbot-dist/releases/download/v0.1.0/kpcbot-0.1.0.tgz
 ```
 
