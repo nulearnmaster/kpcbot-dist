@@ -1,0 +1,5 @@
+# Release steps
+
+To ship version X.Y.Z: in the source repo (kpcbot), commit the changes, create a new tag (`git tag vX.Y.Z`), run `npm pack`, and record the tarball's sha256 and byte size; copy `kpcbot-<version>.tgz` into this repo and commit it; create GitHub Release `vX.Y.Z` on `nulearnmaster/kpcbot-dist` and attach the tarball; in `nulearnmaster/homebrew-kpcbot`, update `Formula/kpcbot.rb` (url version, sha256) and push the tap; then verify with `brew update`, `brew install nulearnmaster/kpcbot/kpcbot` and `kpcbot --version`. kpcbot never updates itself — a release ships only when a person runs these steps.
+
+Never move a tag or replace the files of a release that is already public (`git tag -f` on a published tag, re-uploading a release asset): a published tag and its assets do not move. Every new version ships as a new tag (`v0.1.1`, `v0.1.2`, ...) with its own release and tarball.
