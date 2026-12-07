@@ -9,7 +9,7 @@ kpcbot은 내 컴퓨터에서 돌아가는 AI 동료입니다. 초대받은 채�
 ### 시작하기 전에
 
 - **봇은 설치한 컴퓨터를 마음대로 다룹니다.** `kpcbot init`을 실행한 사용자의 권한으로 명령을 실행하고, 프로그램을 설치하고, 화면도 씁니다. 그때마다 승인을 받지 않습니다. 봇 전용 컴퓨터나 가상 머신에 설치하는 것을 권합니다.
-- **Node.js 24 이상이 필요합니다.** `node -v`로 버전을 확인하세요. 맥에서 Homebrew로 설치하면 Node.js 24가 함께 설치됩니다.
+- **Node.js 24 이상이 필요합니다.** 처음 설치한다면 Node.js 24 LTS를 권합니다. 설치하기 전에 `node -v`로 버전이 나오는지 확인하세요. 맥에서 Homebrew로 설치하면 Node.js 24가 함께 설치됩니다.
 - **봇이 생각할 때 쓸 모델이 하나 있어야 합니다.** 이미 쓰고 있는 구독(ChatGPT, Claude, Google AI Pro·Ultra, GitHub Copilot, Grok, Kimi 등), 모델 회사의 API 키, 또는 로컬 모델 서버(Ollama, LM Studio, llama.cpp) 중 하나면 됩니다.
 - **봇이 살 컴퓨터에서 설치합니다.** 서버에 SSH로 접속해 쓴다면 아래 명령도 그 서버에서 실행합니다.
 
@@ -27,6 +27,8 @@ brew install nulearnmaster/kpcbot/kpcbot
 # npm 레지스트리에 접속할 수 없을 때: GitHub 릴리스 파일로 직접 설치
 npm install -g https://github.com/nulearnmaster/kpcbot-dist/releases/download/v0.1.0/kpcbot-0.1.0.tgz
 ```
+
+npm으로 설치할 때 `protobufjs`의 설치 스크립트(postinstall)가 허용되지 않았다는 경고(`npm warn install-scripts …`)와 `node-domexception` 관련 경고가 나올 수 있습니다. v0.1.0에서는 무시해도 됩니다. `--allow-scripts`로 다시 설치하지 않아도 봇은 그대로 잘 돕니다.
 
 설치가 끝나면 버전을 확인합니다.
 
@@ -48,11 +50,23 @@ kpcbot init
 3. **봇을 부르지 않은 그룹 메시지를 누가 거를지.** 기본값은 봇 자신입니다. 이때는 그런 메시지가 올 때마다 봇이 깨어나 직접 읽고 판단합니다. TypeSafe의 Jev 같은 판정 모델을 두면(TypeSafe API 키 필요) 봇은 자기 일과 관련된 메시지에만 깨어납니다. 그룹 채팅에 넣지 않을 봇이라면 기본값 그대로 두면 됩니다.
 4. **봇이 하는 일을 한 문장으로.** 건너뛰어도 됩니다. 봇이 이 문장을 바탕으로 자기 성격과 맡은 일을 적습니다.
 
-답을 마치면 게이트웨이(봇을 돌리는 프로그램)가 백그라운드 서비스로 시작되고, 터미널에서 봇과 대화가 열립니다. 서비스는 맥에서는 launchd, 리눅스에서는 systemd 사용자 서비스로 등록되고, 로그인할 때마다 다시 시작됩니다. 리눅스에서는 SSH 접속을 끊은 뒤에도 봇이 계속 돌도록 사용자 lingering을 켜며, 이때 시스템이 요구하면 sudo 비밀번호를 묻습니다.
+답을 마치면 게이트웨이(봇을 돌리는 프로그램)가 백그라운드 서비스로 시작되고, 터미널에서 봇과 대화가 열립니다. 서비스는 맥에서는 launchd, 리눅스에서는 systemd 사용자 서비스로 등록되고, 로그인할 때마다 다시 시작됩니다. 리눅스에서는 SSH 접속을 끊은 뒤에도 봇이 계속 돌도록 사용자 lingering(로그아웃한 뒤에도 사용자 서비스를 계속 돌리는 설정)을 켭니다. 이때 비밀번호는 묻지 않습니다. 시스템이 허락하지 않아 켜지 못하면 경고만 남기고 넘어가는데, 그러면 로그아웃할 때 봇도 멈춥니다. 그런 경고가 보이면 `sudo loginctl enable-linger <사용자 이름>`을 한 번 실행하세요.
+
+서비스를 막 시작한 직후에는 `kpcbot status`에 아직 돌지 않는다고(`not running`) 나올 수 있습니다. 준비하는 데 시간이 조금 걸리니, 잠시 기다렸다가 다시 확인하세요. 서비스를 다시 설치할 필요는 없습니다.
 
 봇은 처음 깨어나면 인사를 하고, 컴퓨터 화면을 쓸 수 있는지 확인합니다. 맥에서는 화면 기록, 손쉬운 사용 같은 권한이 필요하면 하나씩 안내합니다. 화면이 없는 서버에서는 화면 없이 일하고, 화면을 새로 꾸리기 전에 먼저 묻습니다.
 
-그다음 봇에게 어느 채팅 앱에 들어갈지 말해 주세요. 예를 들어 "우리 Slack에 들어와"라고 하면 봇이 자기 컴퓨터에서 직접 앱을 만들고 연결합니다. 휴대폰으로 오는 인증 코드나 관리자 승인처럼 봇이 혼자 할 수 없는 것만 사람에게 부탁합니다.
+그다음 봇에게 어느 채팅 앱에 들어갈지 말해 주세요. 예를 들어 "우리 Slack에 들어와"라고 하면 봇이 연결을 시작합니다. 다만 누가 무엇을 하는지는 봇이 직접 다룰 수 있는 브라우저가 있는지에 따라 달라집니다.
+
+- **봇이 다룰 수 있는 브라우저가 있고, 그 브라우저에 Slack이 로그인되어 있으며, 그 계정에 앱을 설치할 권한이 있을 때:** 봇이 그 브라우저로 Slack 앱을 만들고 연결하는 일을 직접 해 나갑니다. 휴대폰으로 오는 인증 코드나 관리자 승인처럼 봇이 혼자 할 수 없는 단계만 사람에게 부탁합니다.
+- **화면이 없는 서버처럼 봇이 다룰 브라우저가 없을 때:** 봇은 앱을 혼자 만들지 못하고, 어떻게 할지 먼저 묻습니다. 사람이 자기 브라우저에서 하는 방법을 고르면 아래 순서로 진행합니다. (가상 데스크톱을 설치해 봇에게 화면을 주는 방법도 있지만 sudo와 수백 MB의 설치가 필요합니다.)
+  1. **사람:** 봇이 건네는 앱 설정 파일(manifest)로 https://api.slack.com/apps 에서 Slack 앱을 만듭니다.
+  2. **사람:** 앱 토큰(`xapp-…`, 권한 `connections:write`)을 만들고, 앱을 워크스페이스에 설치(승인)한 뒤 봇 토큰(`xoxb-…`)을 복사합니다. 워크스페이스에 따라 관리자 승인이 필요할 수 있습니다.
+  3. **사람:** 두 토큰을 봇에게 건넵니다. 채팅 본문에 붙여 넣지 말고, 봇이 터미널(`kpcbot chat`)에 띄우는 비밀 입력 창에 넣거나, 이 사용자만 읽을 수 있는 파일에 적어 그 경로만 알려 주세요.
+  4. **봇:** 토큰을 받으면 자기 설정에 Slack을 연결하고, 연결이 되는지 확인합니다.
+  5. **사람:** 봇이 들어갈 방에 봇을 초대합니다(`/invite @봇이름`). 그다음 그 방에서 `@봇이름`으로 부르면 봇이 스레드로 답합니다.
+
+이 두 번째 경우는 Ubuntu 24.04 서버에서 설치부터 Slack 답장까지, 그리고 서버를 다시 켠 뒤의 답장까지 실제로 확인했습니다.
 
 `Ctrl+C`로 대화에서 나와도 봇은 계속 일합니다. 다시 대화하려면 `kpcbot chat`을 실행합니다.
 
@@ -107,7 +121,7 @@ kpcbot is an MIT AND MPL-2.0 licensed AI coworker that reads every channel you g
 
 Release v0.1.0: <https://github.com/nulearnmaster/kpcbot-dist/releases/tag/v0.1.0>
 
-Requires [Node.js](https://nodejs.org) 24 or newer.
+Requires [Node.js](https://nodejs.org) 24 or newer; for a first install, Node.js 24 LTS is recommended.
 
 ## Install
 
@@ -122,6 +136,8 @@ brew install nulearnmaster/kpcbot/kpcbot
 # or from the release tarball (v0.1.0), when the registry is not reachable
 npm install -g https://github.com/nulearnmaster/kpcbot-dist/releases/download/v0.1.0/kpcbot-0.1.0.tgz
 ```
+
+npm may warn that the install script of `protobufjs` was not allowed (`npm warn install-scripts …`); in v0.1.0 you can ignore it, and there is no need to reinstall with `--allow-scripts`.
 
 Then run `kpcbot init`. Full instructions: the `README.md` inside the package.
 
