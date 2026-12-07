@@ -28,7 +28,7 @@ brew install nulearnmaster/kpcbot/kpcbot
 npm install -g https://github.com/nulearnmaster/kpcbot-dist/releases/download/v0.1.0/kpcbot-0.1.0.tgz
 ```
 
-npm으로 설치할 때 `protobufjs`의 설치 스크립트(postinstall)가 허용되지 않았다는 경고(`npm warn install-scripts …`)와 `node-domexception` 관련 경고가 나올 수 있습니다. v0.1.0에서는 무시해도 됩니다. `--allow-scripts`로 다시 설치하지 않아도 봇은 그대로 잘 돕니다.
+npm으로 설치할 때 `protobufjs`의 설치 스크립트(postinstall)가 허용되지 않았다는 경고(`npm warn install-scripts …`)와 `node-domexception` 관련 경고가 나올 수 있습니다. v0.1.0에서는 무시해도 됩니다. `--allow-scripts`로 다시 설치하지 않아도 봇은 문제없이 동작합니다.
 
 설치가 끝나면 버전을 확인합니다.
 
@@ -66,7 +66,7 @@ kpcbot init
   4. **봇:** 토큰을 받으면 자기 설정에 Slack을 연결하고, 연결이 되는지 확인합니다.
   5. **사람:** 봇이 들어갈 방에 봇을 초대합니다(`/invite @봇이름`). 그다음 그 방에서 `@봇이름`으로 부르면 봇이 스레드로 답합니다.
 
-이 두 번째 경우는 Ubuntu 24.04 서버에서 설치부터 Slack 답장까지, 그리고 서버를 다시 켠 뒤의 답장까지 실제로 확인했습니다.
+이 두 번째 경우는 Ubuntu 24.04 서버에서 설치부터 Slack 답장까지, 그리고 서버를 재부팅한 뒤의 답장까지 실제로 확인했습니다.
 
 `Ctrl+C`로 대화에서 나와도 봇은 계속 일합니다. 다시 대화하려면 `kpcbot chat`을 실행합니다.
 
